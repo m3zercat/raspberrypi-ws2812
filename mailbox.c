@@ -67,8 +67,8 @@ void *mapmem(uint32_t base, uint32_t size) {
 }
 
 void *unmapmem(void *addr, uint32_t size) {
-    uint32_t pagemask = ~0UL ^ (getpagesize() - 1);
-    uint32_t baseaddr = (uint32_t)addr & pagemask;
+    uintptr_t pagemask = ~0UL ^ (getpagesize() - 1);
+    uintptr_t baseaddr = ((uintptr_t)addr) & pagemask;
     int s;
     
     s = munmap((void *)baseaddr, size);
